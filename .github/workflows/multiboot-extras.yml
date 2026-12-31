@@ -1,4 +1,4 @@
-name: multiboot extras (ubuntu: patched UEFI firmware + selector only)
+name: multiboot extras (ubuntu, patched UEFI firmware + selector only)
 
 # Lean variant: no kernel/SDK build, no secrets. Builds only what the
 # multiboot ESP layout needs from this repo:
