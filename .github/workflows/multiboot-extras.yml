@@ -105,6 +105,11 @@ jobs:
           cd UniXNU
           ./unixnu defconfig sheng_macos_defconfig -D ../device --os macos-27
           ./unixnu fetch --os macos-27
+          TD="$PWD/out/sheng/macos-27.3-26C5035r/sheng_macos/tree/build/tools/uefiextract"
+          mkdir -p "$TD"
+          cp -f "$PWD/build/tools/uefiextract/uefiextract" "$TD/uefiextract"
+          chmod 755 "$TD/uefiextract"
+          ls -l "$TD/uefiextract"; head -c 4 "$TD/uefiextract" | od -An -tx1
           ./unixnu build firmware -D ../device --os macos-27 --uefi ../uefi-sheng
           cd ..
           FD=$(find uefi-sheng/Build/shengPkg -name "SILICIUM_UEFI.fd" | head -n 1)
